@@ -55,7 +55,7 @@ def write_gallery(root: Path) -> None:
             "tagline": data.get("tagline", ""),
             "icon": icon_path,
         })
-    items = ",\n".join(json.dumps(c, ensure_ascii=False).replace("<", "\\u003c") for c in cards)
+    items = "[" + ",\n".join(json.dumps(c, ensure_ascii=False).replace("<", "\\u003c") for c in cards) + "]"
     shell = (SKILL / "template" / "gallery.html").read_text(encoding="utf-8")
     (root / "index.html").write_text(shell.replace("__CARDS__", items), encoding="utf-8")
     (root / ".nojekyll").write_text("", encoding="utf-8")
