@@ -41,12 +41,19 @@ def write_gallery(root: Path) -> None:
             data = json.loads(meta.read_text(encoding="utf-8"))
         except (ValueError, OSError):
             continue
-        icon = meta.parent / "app" / "icons" / "Icon-192.png"
+        icon = meta.parent / "icon.png"
+        fallback = meta.parent / "app" / "icons" / "Icon-192.png"
+        if icon.exists():
+            icon_path = f"./{meta.parent.name}/icon.png"
+        elif fallback.exists():
+            icon_path = f"./{meta.parent.name}/app/icons/Icon-192.png"
+        else:
+            icon_path = ""
         cards.append({
             "slug": meta.parent.name,
             "name": data.get("name", meta.parent.name),
             "tagline": data.get("tagline", ""),
-            "icon": f"./{meta.parent.name}/app/icons/Icon-192.png" if icon.exists() else "",
+            "icon": icon_path,
         })
     items = ",\n".join(json.dumps(c, ensure_ascii=False).replace("<", "\\u003c") for c in cards)
     shell = (SKILL / "template" / "gallery.html").read_text(encoding="utf-8")
