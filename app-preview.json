@@ -1,0 +1,40 @@
+{
+  "name": "سجّل — Car Register",
+  "slug": "car-register",
+  "confidential": false,
+  "appLabel": "سجّل",
+  "tagline": "تسجيل وإدارة أرقام البروشورات",
+  "role": "تطوير Flutter",
+  "tech": ["Flutter", "Riverpod", "Firebase", "go_router"],
+  "links": [
+    { "title": "GitHub", "url": "https://github.com/Korya0/car_register" },
+    { "title": "LinkedIn", "url": "https://www.linkedin.com/in/mahmoudk25/" },
+    { "title": "تقييم مستقل", "url": "https://mostaql.com/u/Korya/reviews/9091624" }
+  ],
+  "previewUrl": "https://korya0.github.io/app-previews/car-register/",
+  "icon": "assets/native/app_icon.png",
+  "nativeSplash": {
+    "color": "#FFFFFF",
+    "image": "assets/native/splash_logo.png",
+    "statusBar": { "color": "#000000" }
+  },
+  "statusBar": { "color": "#000000" },
+  "rotate": false,
+  "darkMode": false,
+  "languages": ["ar"],
+  "languageNames": { "ar": "عربي" },
+  "quickLogin": true,
+  "screens": [
+    { "id": "/access-code", "title": "كود الوصول", "states": ["loading", "error"] },
+    { "id": "/home", "title": "الرئيسية", "states": ["loading", "empty", "error", "offline"] },
+    { "id": "/search", "title": "البحث", "states": ["loading", "empty", "error", "offline"] }
+  ],
+  "permissions": [
+    { "id": "biometric", "type": "biometric", "title": "للتأكيد على عملية حذف البروشور" }
+  ],
+  "tour": [
+    { "do": "quickLogin", "wait": 2000 },
+    { "do": "go", "value": "/search", "wait": 2000 },
+    { "do": "go", "value": "/home", "wait": 1500 }
+  ]
+}

@@ -38,6 +38,7 @@ dependencies:
   # UI
   flutter_animate: ^4.5.2
   skeletonizer: ^3.0.0
+  web: ^1.1.2
 dev_dependencies:
   flutter_test:
     sdk: flutter
